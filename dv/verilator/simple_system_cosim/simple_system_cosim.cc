@@ -4,7 +4,9 @@
 
 #include <svdpi.h>
 #include <cassert>
+#include <cstdlib>
 #include <memory>
+#include <string>
 #include "cosim.h"
 #include "ibex_simple_system.h"
 #include "spike_cosim.h"
@@ -23,7 +25,7 @@ class SimpleSystemCosim : public SimpleSystem {
                    uint32_t pmp_granularity, uint32_t mhpm_counter_num,
                    uint32_t DmStartAddr, uint32_t DmEndAddr) {
     _cosim = std::make_unique<SpikeCosim>(
-        GetIsaString(), 0x100080, 0x100001, "simple_system_cosim.log",
+        GetIsaString(), 0x100080, 0x100001, GetSpikeCommitLogPath(),
         secure_ibex, icache_en, pmp_num_regions, pmp_granularity,
         mhpm_counter_num, DmStartAddr, DmEndAddr);
 
@@ -35,6 +37,11 @@ class SimpleSystemCosim : public SimpleSystem {
   }
 
  protected:
+  std::string GetSpikeCommitLogPath() {
+    const char *path = std::getenv("SPIKE_COMMIT_LOG");
+    return path == nullptr ? "simple_system_cosim.log" : path;
+  }
+
   void CopyMemAreaToCosim(MemArea *area, uint32_t base_addr) {
     auto mem_data = area->Read(0, area->GetSizeWords());
     _cosim->backdoor_write_mem(base_addr, area->GetSizeBytes(), &mem_data[0]);

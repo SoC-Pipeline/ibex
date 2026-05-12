@@ -8,6 +8,7 @@ It is aimed at hardware developers integrating Ibex into a design, and software 
    :maxdepth: 1
    :caption: In this section
 
+   quick-start
    system_requirements
    getting_started
    configuration
