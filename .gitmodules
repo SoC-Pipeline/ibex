@@ -1,0 +1,3 @@
+[submodule "external/riscv-isa-sim"]
+	path = external/riscv-isa-sim
+	url = git@github.com:lowRISC/riscv-isa-sim.git
